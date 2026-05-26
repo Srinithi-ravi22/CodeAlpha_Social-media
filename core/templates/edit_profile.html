@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="text-center mb-4">
+                    Edit Profile
+                </h2>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-control mb-3" name="bio" rows="4">
+                        {{ profile.bio }}
+                    </textarea>
+                    <label class="form-label">Profile Image</label>
+                    <input class="form-control mb-4" type="file" name="profile_image">
+                    <button class="btn btn-primary w-100" type="submit">
+                        Save Changes
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
